@@ -2,6 +2,11 @@
 
 Guidance for Claude when working in this repo.
 
+## The premium look (v1.4.0, 22 Dec 2026)
+
+- Zhi Kai: "improve UI, make everything sleek and minimalist but premium". One CSS block at the end of the page's `<style>`: flat white cards, thin lines, one honey accent `#845700`, no medieval boss frame or Cinzel font.
+- A student's cards are ordered by CSS (`#studentView > .card:nth-of-type(n) { order }`): marks, class boss, rewards, ability shop, upload, then the records. Adding or moving a card means checking those numbers.
+
 ## Apps
 - `index.html` — **"Polymath Learning Centre Point System"**: the reward system. One self-contained
   file (markup + CSS + JS), on the shared `mathgen--app` Firebase project with Google sign-in.
