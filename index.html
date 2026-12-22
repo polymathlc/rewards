@@ -17,20 +17,22 @@
 <style>[data-pwa-install][data-pwa-hidden]{display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #f6f7fb;
+    --bg: #f7f8fa;
     --card: #ffffff;
-    --ink: #1a1f2e;
-    --muted: #6b7383;
-    --line: #e6e8ef;
-    --brand: #4f46e5;
+    --ink: #16212f;
+    --muted: #586476;
+    --line: #e5e9ee;
+    --line-strong: #cfd6de;
+    --brand: #845700;
+    --brand-hover: #6b4600;
+    --brand-wash: #faf3e0;
     --brand-ink: #ffffff;
-    --good: #16a34a;
-    --bad: #dc2626;
-    --warn: #f59e0b;
-    --chip: #eef0f7;
+    --good: #1b6b47;
+    --bad: #b3322f;
+    --warn: #fbf4e2;
+    --chip: #f1f3f6;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -192,6 +194,108 @@
     .boss-card img { width: 100%; aspect-ratio: 4/3; align-self: auto; border-right: 0; border-bottom: 2px solid #7a5a2e; }
     .slain-stamp { top: 50%; }
   }
+  /* ───────── The premium look (v1.4.0, 22 Dec 2026): flat white cards, thin lines, one
+     honey accent. Your marks come first, then what they buy. Style only. ───────── */
+  html, body { font-size: 16px; line-height: 1.55; letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-weight: 640; letter-spacing: -.018em; line-height: 1.25; }
+  h3 { font-size: 1.16rem; }
+  input, select, textarea { border-color: var(--line-strong); border-radius: 11px; min-height: 48px; padding: 10px 13px; }
+  input[type=checkbox], input[type=radio] { min-height: 0; accent-color: var(--brand); }
+  input:focus, select:focus, textarea:focus { outline: 3px solid rgba(132,87,0,.2); border-color: var(--brand); }
+  label { font-size: 14px; font-weight: 560; color: var(--ink); margin-bottom: 6px; }
+  .field { margin-bottom: 16px; }
+  .btn { min-height: 46px; padding: 10px 18px; border-radius: 11px; font-weight: 590; transition: background-color .16s ease; }
+  .btn:hover:not(:disabled) { background: var(--brand-hover); }
+  .btn.ghost { border-color: var(--line-strong); }
+  .btn.ghost:hover:not(:disabled) { background: var(--chip); }
+  .btn.danger:hover:not(:disabled) { background: #942825; }
+  .btn.warn { color: #7a5000; }
+  .btn.warn:hover:not(:disabled) { background: #f6eacb; }
+  .btn:disabled { opacity: 1; background: var(--chip); color: #637082; border-color: transparent; }
+  .btn:focus-visible, .tab:focus-visible, .gbtn:focus-visible, a:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  .chip, .pill { border-radius: 7px; font-size: 13px; font-weight: 560; }
+  .pill { background: var(--brand-wash); color: var(--brand); }
+  .topbar { position: sticky; top: 0; z-index: 20; min-height: 64px; padding: 9px 22px; background: rgba(255,255,255,.93); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .topbar h1 { font-size: 1.02rem; }
+  .topbar .btn { border-color: transparent; padding-inline: 13px; }
+  .container { max-width: 960px; padding: 28px 20px 72px; }
+  .container:has(#adminView:not(.hidden)) { max-width: 1240px; }
+  .btn { white-space: nowrap; }
+  .card { border-radius: 18px; padding: 26px 26px 24px; margin-bottom: 18px; }
+  .tabs { gap: 4px; }
+  .tab { min-height: 42px; border-radius: 10px; border-color: transparent; background: transparent; font-weight: 560; color: var(--muted); }
+  .tab:hover { background: var(--chip); }
+  .tab.active { background: var(--brand-wash); color: var(--brand); border-color: transparent; }
+  .small { font-size: 14px; }
+
+  /* the student's own page: marks, then rewards, then the records */
+  #studentView:not(.hidden) { display: flex; flex-direction: column; }
+  #studentView > .card:nth-of-type(2) { order: 1; }
+  #studentView > #bossSection { order: 2; }
+  #studentView > .card:nth-of-type(8) { order: 3; }
+  #studentView > .card:nth-of-type(9) { order: 4; }
+  #studentView > .card:nth-of-type(5) { order: 5; }
+  #studentView > .card:nth-of-type(3) { order: 6; }
+  #studentView > .card:nth-of-type(6) { order: 7; }
+  #studentView > .card:nth-of-type(4) { order: 8; }
+  #studentView > .card { order: 9; }
+  .balance-big { font-size: 46px; font-weight: 650; line-height: 1.05; letter-spacing: -.04em; color: var(--brand); font-variant-numeric: tabular-nums; }
+  .hpbar { height: 8px; border: 0; background: var(--chip); }
+  #rankBar { background: var(--brand); }
+
+  .grid { gap: 16px; }
+  .reward-card { border-radius: 14px; }
+  .reward-card .body { padding: 14px 16px; }
+  .reward-card .title { font-weight: 620; }
+  .reward-card .foot { border-top: 0; padding: 0 16px 16px; }
+  .podium { gap: 0; border-top: 1px solid var(--line); padding-top: 18px; }
+  .prize-slot, .prize-slot.gold, .prize-slot.silver, .prize-slot.bronze { background: transparent; border: 0; border-radius: 0; padding: 4px 16px; }
+  .prize-slot + .prize-slot { border-left: 1px solid var(--line); }
+  .prize-slot.me { box-shadow: none; background: var(--brand-wash); border-radius: 12px; }
+  .prize-slot .medal { font-size: 28px; }
+  .prize-slot .tier { font-weight: 600; font-size: 14px; color: var(--muted); }
+  .prize-slot .voucher { color: var(--ink); font-weight: 640; letter-spacing: -.02em; }
+
+  /* the class boss: the picture carries the drama, the frame stays quiet */
+  .boss-arena { padding: 24px 26px 26px; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--ink); box-shadow: none; }
+  .arena-title { font-family: inherit; font-size: 1.16rem; font-weight: 640; letter-spacing: -.018em; text-align: left; color: var(--ink); text-shadow: none; margin-bottom: 4px; }
+  .arena-sub { text-align: left; font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+  .boss-card { border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); box-shadow: none; }
+  .boss-card img { width: 190px; border-right: 1px solid var(--line); background: var(--chip); }
+  .boss-card .body { padding: 18px 20px; gap: 8px; }
+  .boss-card .bname { font-family: inherit; font-weight: 640; font-size: 1.08rem; color: var(--ink); }
+  .boss-card .bdesc { font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .boss-card .hpbar { height: 10px; border: 0; background: var(--chip); border-radius: 999px; }
+  .boss-card .hpbar > div { background: #c23a36; }
+  .hp-label { font-family: inherit; font-size: 13.5px; font-weight: 600; text-align: left; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .boss-reward-banner { background: var(--brand-wash); color: var(--brand); font-size: 13.5px; font-weight: 600; letter-spacing: 0; padding: 7px 12px; border-radius: 9px; text-align: left; }
+  .slain-stamp { font-family: inherit; font-weight: 700; transform: translateX(-50%); border-width: 1px; color: var(--good); border-color: var(--good); background: #fff; text-transform: none; letter-spacing: 0; }
+
+  .table th { text-transform: none; letter-spacing: 0; font-size: 13.5px; font-weight: 560; }
+  .table td { font-size: 14.5px; }
+  .tt-day-name { text-transform: none; letter-spacing: 0; font-size: 13.5px; font-weight: 600; }
+  .tt-slot { background: #fff; border-radius: 12px; }
+  .tt-slot:hover { box-shadow: none; background: var(--chip); border-color: var(--line-strong); }
+  .paste-zone, .logo-paste { background: var(--bg); border-width: 1px; }
+  .login-card { padding: 40px 32px 34px; border-radius: 20px; max-width: 420px; }
+  .login-card h1 { font-size: 1.6rem; text-wrap: balance; }
+  .gbtn { min-height: 50px; width: 100%; justify-content: center; border-color: var(--line-strong); border-radius: 11px; font-weight: 590; }
+  .gbtn:hover { background: var(--chip); }
+  .toast { background: var(--ink); border-radius: 12px; }
+  .modal-bg { background: rgba(14,20,30,.44); }
+  .modal { border-radius: 20px; padding: 28px 26px 24px; box-shadow: 0 24px 64px rgba(22,33,47,.18); }
+  @media (max-width: 600px) {
+    .topbar { position: static; padding: 10px 14px; }
+    .topbar h1 { flex: 1 1 60%; }
+    .topbar #userEmail { display: none; }
+    .container { padding: 16px 14px 56px; }
+    .card, .boss-arena { padding: 20px 18px; border-radius: 16px; }
+    .podium { grid-template-columns: repeat(3, 1fr); }
+    .prize-slot { padding-inline: 6px; }
+    .prize-slot .voucher { font-size: 15.5px; }
+    .boss-card img { border-right: 0; border-bottom: 1px solid var(--line); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -315,7 +419,7 @@
 
     <!-- PRIZE LEADERBOARD -->
     <div id="prizePodium" class="card hidden">
-      <h3 style="margin-top:0">🏆 Prize Leaderboard</h3>
+      <h3 style="margin-top:0">Prize leaderboard</h3>
       <p class="muted small" style="margin-top:-6px">The top three students each win a voucher of their choice — keep earning marks to climb the podium!</p>
       <div class="podium" id="podiumSlots"></div>
     </div>
@@ -504,8 +608,8 @@
     <!-- STUDENT: main -->
     <div id="studentView" class="hidden">
       <div class="boss-arena hidden" id="bossSection">
-        <div class="arena-title">&#9876;&#65039; Boss Battle &#9876;&#65039;</div>
-        <p class="arena-sub">Hark! A foe stands before the whole school. Every mark earned strikes a blow — band together, vanquish the beast, and the spoils are shared by all!</p>
+        <div class="arena-title">Class boss</div>
+        <p class="arena-sub">Every mark anyone earns takes one off the boss. Beat it together and everyone shares the reward.</p>
         <div class="grid" id="studentBosses"></div>
       </div>
       <div class="card">
@@ -630,7 +734,7 @@ const firebaseConfig = {
   measurementId: "G-0MWZFG211D"
 };
 const ADMIN_EMAIL = "chungzhikai@gmail.com";
-const APP_VERSION = "v1.3.2";
+const APP_VERSION = "v1.4.0";
 // ============================================================
 
 firebase.initializeApp(firebaseConfig);
